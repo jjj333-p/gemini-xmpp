@@ -442,7 +442,7 @@ class MUCBot(slixmpp.ClientXMPP):
                     r = r[:300] + " { truncated } \n" + url
 
                 # format quote
-                rf = f"{msg['from'].resource}\n> {'> '.join(msg['body'].splitlines())}"
+                rf = f"{msg['from'].resource}\n> {expanded_body.splitlines()[0][:50]}"
 
                 message: slixmpp.stanza.Message = self.plugin['xep_0461'].make_reply(
                     msg['from'],
